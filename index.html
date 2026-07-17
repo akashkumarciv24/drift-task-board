@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift — Task Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◇</span>
+    <span class="brand-name">Drift</span>
+  </div>
+  <button class="add-btn" id="openModalBtn">+ New task</button>
+</header>
+
+<main class="board" id="board">
+
+  <section class="column" data-status="todo">
+    <div class="column-head">
+      <span class="dot dot-todo"></span>
+      <h2>Backlog</h2>
+      <span class="count" id="count-todo">0</span>
+    </div>
+    <div class="card-list" id="list-todo"></div>
+  </section>
+
+  <section class="column" data-status="progress">
+    <div class="column-head">
+      <span class="dot dot-progress"></span>
+      <h2>In Motion</h2>
+      <span class="count" id="count-progress">0</span>
+    </div>
+    <div class="card-list" id="list-progress"></div>
+  </section>
+
+  <section class="column" data-status="done">
+    <div class="column-head">
+      <span class="dot dot-done"></span>
+      <h2>Shipped</h2>
+      <span class="count" id="count-done">0</span>
+    </div>
+    <div class="card-list" id="list-done"></div>
+  </section>
+
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <h3>New task</h3>
+    <input type="text" id="taskTitleInput" placeholder="What needs doing?" maxlength="80">
+    <textarea id="taskDescInput" placeholder="Add a note (optional)" maxlength="200" rows="3"></textarea>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="cancelModalBtn">Cancel</button>
+      <button class="btn-solid" id="confirmAddBtn">Add task</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
